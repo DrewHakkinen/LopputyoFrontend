@@ -25,10 +25,15 @@ export function getTrainingsplusCus() {
 
 export function addTrainings(training: TrainingsData) {
 
+    const newTraining = {
+        ...training,
+        date: training.date ? training.date.toISOString() : null
+    };
+
     return fetch(import.meta.env.VITE_API_URL + "/trainings", {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(training)
+        body: JSON.stringify(newTraining)
     })
         .then(response => {
             if (!response.ok)

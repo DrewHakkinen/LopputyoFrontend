@@ -9,6 +9,7 @@ import { getCustomers } from "../customerapi";
 import AddCustomer from "./AddCustomer";
 import UpdateCustomer from "./UpdateCustomer";
 import { deleteCustomer } from "../customerapi";
+import UpdateTrainings from "./UpdateTrainings";
 
 
 function CustomerList() {
@@ -38,9 +39,9 @@ function CustomerList() {
                 </IconButton>
         },
         {
-            field: '_links.trainings.href,',
+            field: '_links.trainings.href',
             headerName: ' ',
-            rendercell: (params: GridRenderCellParams) =>
+            renderCell: (params: GridRenderCellParams) =>
                 <UpdateTrainings fetchTrainings={fetchTrainings} trainingsData={params.row} />
         }
     ]
