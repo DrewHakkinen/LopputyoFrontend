@@ -1,6 +1,6 @@
-import { TextField } from "@mui/material"
-import type { CustomerData } from "../type"
-import DialogContent from "@mui/material/DialogContent"
+import TextField from "@mui/material/TextField";
+import type { CustomerData } from "../type";
+import DialogContent from "@mui/material/DialogContent";
 
 
 type CustomerFormProps = {

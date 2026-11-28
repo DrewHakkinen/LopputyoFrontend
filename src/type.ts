@@ -1,3 +1,5 @@
+import type { Dayjs } from "dayjs";
+
 export type CustomerData = {
     firstname: string;
     lastname: string;
@@ -21,7 +23,7 @@ export type CustomerData = {
 }
 
 export type TrainingsData = {
-    date: Date;
+    date: Dayjs | null;
     duration: number;
     activity: string;
     _links?: {

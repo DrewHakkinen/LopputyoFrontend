@@ -40,7 +40,18 @@ export function addCustomer(customer: CustomerData) {
     })
         .then(response => {
             if (!response.ok)
-                throw new Error("Error when addomg a new customer");
+                throw new Error("Error when adding a new customer");
             return response.json;
+        })
+}
+
+export function resetDatabase() {
+    return fetch(import.meta.env.VITE_API_URL + "/reset", {
+        method: 'POST'
+    })
+        .then(response => {
+            if (!response.ok)
+                throw new Error("Error when resetting data");
+            return response.json();
         })
 }
