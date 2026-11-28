@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { DataGrid } from "@mui/x-data-grid";
 import type { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
-import type { CustomerData } from "../type";
+import type { CustomerData, TrainingsData } from "../type";
 import IconButton from "@mui/material/IconButton";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Snackbar from "@mui/material/Snackbar";
@@ -11,8 +11,12 @@ import UpdateCustomer from "./UpdateCustomer";
 import { deleteCustomer } from "../customerapi";
 import UpdateTrainings from "./UpdateTrainings";
 
+type CustomerListProps = {
+    fetchTrainings: () => void;
+    trainingsData: TrainingsData[];
+}
 
-function CustomerList() {
+function CustomerList({ fetchTrainings }: CustomerListProps) {
     const [customers, setCustomers] = useState<CustomerData[] | null>();
     const [open, setOpen] = useState(false);
 
