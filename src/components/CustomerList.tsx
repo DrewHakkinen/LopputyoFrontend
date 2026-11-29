@@ -10,6 +10,7 @@ import AddCustomer from "./AddCustomer";
 import UpdateCustomer from "./UpdateCustomer";
 import { deleteCustomer } from "../customerapi";
 import UpdateTrainings from "./UpdateTrainings";
+import ResetDatabase from "./ResetDatabase";
 
 type CustomerListProps = {
     fetchTrainings: () => void;
@@ -74,6 +75,10 @@ function CustomerList({ fetchTrainings }: CustomerListProps) {
     return (
         <>
             <AddCustomer fetchCustomers={fetchCustomers} />
+            <ResetDatabase
+                fetchCustomers={fetchCustomers}
+                fetchTrainings={fetchTrainings}
+            />
             <div style={{ width: '90%', height: 500, marginTop: 10 }}>
                 <DataGrid
                     rows={customers || []}

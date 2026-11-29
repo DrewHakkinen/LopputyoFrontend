@@ -81,7 +81,7 @@ function TrainingList({ fetchCustomers }: TrainingListProps) {
             </ div>
             <Snackbar
                 open={open}
-                message="Car deleted successfully"
+                message="Training deleted successfully"
                 autoHideDuration={3000}
                 onClose={() => setOpen(false)}
             />

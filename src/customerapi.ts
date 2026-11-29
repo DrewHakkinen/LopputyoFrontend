@@ -41,7 +41,7 @@ export function addCustomer(customer: CustomerData) {
         .then(response => {
             if (!response.ok)
                 throw new Error("Error when adding a new customer");
-            return response.json;
+            return response.json();
         })
 }
 
