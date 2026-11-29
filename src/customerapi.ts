@@ -46,12 +46,13 @@ export function addCustomer(customer: CustomerData) {
 }
 
 export function resetDatabase() {
-    return fetch(import.meta.env.VITE_API_URL + "/reset", {
-        method: 'POST'
-    })
+    return fetch("https://customer-rest-service-frontend-personaltrainer.2.rahtiapp.fi/reset"
+        , {
+            method: 'POST'
+        })
         .then(response => {
             if (!response.ok)
                 throw new Error("Error when resetting data");
-            return response.json();
-        })
+            return response.text();
+        });
 }

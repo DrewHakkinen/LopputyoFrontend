@@ -9,6 +9,7 @@ import { deleteTrainings, getTrainings } from "../trainingsapi";
 import AddTrainings from "./AddTraining"
 import Snackbar from '@mui/material/Snackbar';
 import { DataGrid } from "@mui/x-data-grid";
+import ResetDatabase from "./ResetDatabase";
 
 
 type TrainingListProps = {
@@ -71,6 +72,10 @@ function TrainingList({ fetchCustomers }: TrainingListProps) {
     return (
         <>
             <AddTrainings fetchTrainings={fetchTrainings} />
+            <ResetDatabase
+                fetchCustomers={fetchCustomers}
+                fetchTrainings={fetchTrainings}
+            />
             <div style={{ width: '90%', height: 500, marginTop: 10 }}>
                 <DataGrid
                     rows={trainings || []}
