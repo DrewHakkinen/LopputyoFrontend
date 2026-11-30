@@ -4,13 +4,13 @@ import type { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import IconButton from "@mui/material/IconButton";
 import DeleteIcon from "@mui/icons-material/Delete";
 import UpdateTrainings from "./UpdateTrainings";
-import UpdateCustomer from "./UpdateCustomer";
 import { deleteTrainings, getTrainings } from "../trainingsapi";
 import AddTrainings from "./AddTraining";
 import Snackbar from '@mui/material/Snackbar';
 import { DataGrid } from "@mui/x-data-grid";
 import ResetDatabase from "./ResetDatabase";
 import { useOutletContext } from "react-router";
+import TrainingCustomer from "./TrainingCustomer";
 
 
 type OutletContextType = {
@@ -24,12 +24,23 @@ function TrainingList() {
     const [open, setOpen] = useState(false);
 
     const columns: GridColDef[] = [
-        { field: 'date', headerName: 'Date', width: 200 },
+        { field: 'date', headerName: 'Date', width: 250 },
         { field: 'duration', headerName: 'Duration' },
-        { field: 'activity', headerName: 'Activity' },
+        { field: 'activity', headerName: 'Activity', width: 150 },
+        {
+            field: 'name',
+            headerName: 'Name',
+            width: 150,
+            renderCell: (params: GridRenderCellParams) =>
+                <TrainingCustomer
+                    url={params.row._links.customer.href}
+                    showName={true}
+                />
+        },
         {
             field: '_links.self.href',
             headerName: ' ',
+            filterable: false,
             renderCell: (params: GridRenderCellParams) =>
                 <IconButton onClick={() => handleDelete(params.row._links.self.href)}>
                     <DeleteIcon color="error" />
@@ -38,14 +49,16 @@ function TrainingList() {
         {
             field: '_links.training.href',
             headerName: ' ',
+            filterable: false,
             renderCell: (params: GridRenderCellParams) =>
                 <UpdateTrainings fetchTrainings={fetchTrainings} trainingsData={params.row} />
         },
         {
             field: '_links.customer.href',
             headerName: 'Customer',
+            filterable: false,
             renderCell: (params: GridRenderCellParams) =>
-                <a href={params.row._links.customer.href}>Customer</a>
+                <TrainingCustomer url={params.row._links.customer.href} />
         }
     ]
 
@@ -73,11 +86,6 @@ function TrainingList() {
 
     return (
         <>
-            <AddTrainings fetchTrainings={fetchTrainings} />
-            <ResetDatabase
-                fetchCustomers={fetchCustomers}
-                fetchTrainings={fetchTrainings}
-            />
             <div style={{ width: '90%', height: 500, marginTop: 10 }}>
                 <DataGrid
                     rows={trainings || []}
@@ -86,6 +94,14 @@ function TrainingList() {
                     getRowId={row => row._links.self.href}
                 />
             </ div>
+
+            <div style={{ padding: 20, display: "flex", gap: 10 }}>
+                <AddTrainings fetchTrainings={fetchTrainings} />
+                <ResetDatabase
+                    fetchCustomers={fetchCustomers}
+                    fetchTrainings={fetchTrainings}
+                />
+            </div>
             <Snackbar
                 open={open}
                 message="Training deleted successfully"

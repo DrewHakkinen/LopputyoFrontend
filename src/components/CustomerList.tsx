@@ -34,12 +34,14 @@ function CustomerList() {
         {
             field: '_links.customer.href',
             headerName: ' ',
+            filterable: false,
             renderCell: (params: GridRenderCellParams) =>
                 <UpdateCustomer fetchCustomers={fetchCustomers} customerData={params.row} />
         },
         {
             field: '_links.self.href',
             headerName: ' ',
+            filterable: false,
             renderCell: (params: GridRenderCellParams) =>
                 <IconButton onClick={() => handleDelete(params.row._links.self.href)}>
                     <DeleteIcon color="error" />
@@ -48,6 +50,7 @@ function CustomerList() {
         {
             field: '_links.trainings.href',
             headerName: ' ',
+            filterable: false,
             renderCell: (params: GridRenderCellParams) =>
                 <CustomerTrainings url={params.row._links.trainings.href} />
         }
