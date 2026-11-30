@@ -9,8 +9,8 @@ import { getCustomers } from "../customerapi";
 import AddCustomer from "./AddCustomer";
 import UpdateCustomer from "./UpdateCustomer";
 import { deleteCustomer } from "../customerapi";
-import UpdateTrainings from "./UpdateTrainings";
 import ResetDatabase from "./ResetDatabase";
+import CustomerTrainings from "./CustomerTrainings";
 
 type CustomerListProps = {
     fetchTrainings: () => void;
@@ -47,7 +47,7 @@ function CustomerList({ fetchTrainings }: CustomerListProps) {
             field: '_links.trainings.href',
             headerName: ' ',
             renderCell: (params: GridRenderCellParams) =>
-                <UpdateTrainings fetchTrainings={fetchTrainings} trainingsData={params.row} />
+                <CustomerTrainings url={params.row._links.trainings.href} />
         }
     ]
 
