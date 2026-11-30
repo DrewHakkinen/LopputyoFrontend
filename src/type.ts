@@ -26,6 +26,7 @@ export type TrainingsData = {
     date: Dayjs | null;
     duration: number;
     activity: string;
+    customer?: string;
     _links?: {
         self: {
             href: string;

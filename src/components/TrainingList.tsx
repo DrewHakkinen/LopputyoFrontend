@@ -11,6 +11,7 @@ import { DataGrid } from "@mui/x-data-grid";
 import ResetDatabase from "./ResetDatabase";
 import { useOutletContext } from "react-router";
 import TrainingCustomer from "./TrainingCustomer";
+import dayjs from "dayjs";
 
 
 type OutletContextType = {
@@ -24,7 +25,12 @@ function TrainingList() {
     const [open, setOpen] = useState(false);
 
     const columns: GridColDef[] = [
-        { field: 'date', headerName: 'Date', width: 250 },
+        {
+            field: 'date',
+            headerName: 'Date',
+            valueFormatter: (value) => dayjs(value).format('DD.MM.YYYY HH:mm'),
+            width: 150
+        },
         { field: 'duration', headerName: 'Duration' },
         { field: 'activity', headerName: 'Activity', width: 150 },
         {

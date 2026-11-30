@@ -1,17 +1,19 @@
-import type { TrainingsData } from "../type";
+import type { CustomerData, TrainingsData } from "../type";
 import React from 'react';
 import TextField from "@mui/material/TextField";
 import DialogContent from "@mui/material/DialogContent";
 import dayjs from "dayjs";
+import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 
 
 
 type TrainingsFormProps = {
-    training: TrainingsData
-    setTraining: React.Dispatch<React.SetStateAction<TrainingsData>>
+    training: TrainingsData;
+    setTraining: React.Dispatch<React.SetStateAction<TrainingsData>>;
+    customers: CustomerData[];
 }
 
-function TrainingsForm({ training, setTraining }: TrainingsFormProps) {
+function TrainingsForm({ training, setTraining, customers }: TrainingsFormProps) {
     return (
         <DialogContent>
             <TextField
@@ -27,7 +29,7 @@ function TrainingsForm({ training, setTraining }: TrainingsFormProps) {
             <TextField
                 required
                 margin="dense"
-                label="Duration"
+                label="Duration (min)"
                 type="number"
                 value={training.duration}
                 onChange={e => setTraining({ ...training, duration: Number(e.target.value) })}
@@ -43,6 +45,26 @@ function TrainingsForm({ training, setTraining }: TrainingsFormProps) {
                 fullWidth
                 variant="standard"
             />
+            <FormControl margin="dense">
+                <InputLabel>Customer</InputLabel>
+                <Select
+                    required
+                    value={training.customer || ""}
+                    label="Customer"
+                    fullWidth
+                    onChange={e => setTraining({
+                        ...training,
+                        customer: e.target.value
+                    })}
+
+                >
+                    {customers.map((customer, index) => (
+                        <MenuItem key={index} value={customer._links?.self.href}>
+                            {customer.firstname} {customer.lastname}
+                        </MenuItem>
+                    ))}
+                </Select>
+            </FormControl>
         </DialogContent>
     );
 }

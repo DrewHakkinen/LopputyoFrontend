@@ -27,7 +27,8 @@ export function addTrainings(training: TrainingsData) {
 
     const newTraining = {
         ...training,
-        date: training.date ? training.date.toISOString() : null
+        date: training.date ? training.date.toISOString() : null,
+        customer: training.customer
     };
 
     return fetch(import.meta.env.VITE_API_URL + "/trainings", {
@@ -38,7 +39,7 @@ export function addTrainings(training: TrainingsData) {
         .then(response => {
             if (!response.ok)
                 throw new Error("Error when adding a new training");
-            return response.json;
+            return response.json();
         })
 }
 

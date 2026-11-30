@@ -26,14 +26,15 @@ function CustomerList() {
     const columns: GridColDef[] = [
         { field: 'firstname', headerName: 'Firstname' },
         { field: 'lastname', headerName: 'Lastname' },
-        { field: 'streetaddress', headerName: 'Street address' },
+        { field: 'streetaddress', headerName: 'Street address', width: 140 },
         { field: 'postcode', headerName: 'Postcode' },
         { field: 'city', headerName: 'City' },
-        { field: 'email', headerName: 'Email' },
-        { field: 'phone', headerName: 'Phone' },
+        { field: 'email', headerName: 'Email', width: 160 },
+        { field: 'phone', headerName: 'Phone', width: 120 },
         {
             field: '_links.customer.href',
             headerName: ' ',
+            width: 70,
             filterable: false,
             renderCell: (params: GridRenderCellParams) =>
                 <UpdateCustomer fetchCustomers={fetchCustomers} customerData={params.row} />
@@ -41,6 +42,7 @@ function CustomerList() {
         {
             field: '_links.self.href',
             headerName: ' ',
+            width: 70,
             filterable: false,
             renderCell: (params: GridRenderCellParams) =>
                 <IconButton onClick={() => handleDelete(params.row._links.self.href)}>
@@ -51,6 +53,7 @@ function CustomerList() {
             field: '_links.trainings.href',
             headerName: ' ',
             filterable: false,
+            width: 130,
             renderCell: (params: GridRenderCellParams) =>
                 <CustomerTrainings url={params.row._links.trainings.href} />
         }
