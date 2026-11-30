@@ -1,7 +1,4 @@
-import AppBar from "@mui/material/AppBar";
 import Container from "@mui/material/Container";
-import Toolbar from "@mui/material/Toolbar";
-import Typography from "@mui/material/Typography";
 import CssBaseline from "@mui/material/CssBaseline";
 import { Link, Outlet } from 'react-router';
 import { getTrainings } from "./trainingsapi";
@@ -24,12 +21,7 @@ function App() {
   return (
     <>
       <Container maxWidth="lg" >
-        <AppBar position="static" sx={{ mb: 2 }}>
-          <Toolbar>
-            <Typography variant="h6">Customers</Typography>
-          </Toolbar>
-        </AppBar>
-        <nav>
+        <nav style={{ display: "flex", justifyContent: "center" }}>
           <Button component={Link} to="/" variant="text">
             Customers
           </Button>
@@ -40,7 +32,7 @@ function App() {
         </nav>
         <Outlet context={{ fetchTrainings, fetchCustomers }} />
         <CssBaseline />
-      </Container>
+      </Container >
     </>
   )
 }

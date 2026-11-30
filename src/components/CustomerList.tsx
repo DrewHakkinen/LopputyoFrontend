@@ -12,6 +12,7 @@ import { deleteCustomer } from "../customerapi";
 import ResetDatabase from "./ResetDatabase";
 import CustomerTrainings from "./CustomerTrainings";
 import { useOutletContext } from "react-router";
+import { AppBar, Toolbar, Typography } from "@mui/material";
 
 type OutletContextType = {
     fetchTrainings: () => void;
@@ -82,6 +83,11 @@ function CustomerList() {
 
     return (
         <>
+            <AppBar position="static" sx={{ mb: 2 }}>
+                <Toolbar>
+                    <Typography variant="h6">Customers</Typography>
+                </Toolbar>
+            </AppBar>
             <div style={{ width: '90%', height: 500, marginTop: 10 }}>
                 <DataGrid
                     rows={customers || []}

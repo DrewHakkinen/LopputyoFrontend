@@ -12,6 +12,8 @@ import ResetDatabase from "./ResetDatabase";
 import { useOutletContext } from "react-router";
 import TrainingCustomer from "./TrainingCustomer";
 import dayjs from "dayjs";
+import { AppBar, Toolbar, Typography } from "@mui/material";
+
 
 
 type OutletContextType = {
@@ -92,6 +94,11 @@ function TrainingList() {
 
     return (
         <>
+            <AppBar position="static" sx={{ mb: 2 }}>
+                <Toolbar>
+                    <Typography variant="h6">Trainings</Typography>
+                </Toolbar>
+            </AppBar>
             <div style={{ width: '90%', height: 500, marginTop: 10 }}>
                 <DataGrid
                     rows={trainings || []}
