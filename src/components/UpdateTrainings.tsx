@@ -8,6 +8,7 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogTitle from '@mui/material/DialogTitle';
 import TrainingsForm from "./TrainingsForm";
 import { getCustomers } from "../customerapi";
+import dayjs from "dayjs";
 
 
 type UpdateTrainingsProps = {
@@ -34,9 +35,10 @@ export default function UpdateTrainings(props: UpdateTrainingsProps) {
     const handleClickOpen = () => {
         setOpen(true);
         setTraining({
-            date: props.trainingsData.date,
+            date: dayjs(props.trainingsData.date),
             duration: props.trainingsData.duration,
             activity: props.trainingsData.activity,
+            customer: props.trainingsData._links?.customer.href
         })
     };
 
@@ -45,15 +47,22 @@ export default function UpdateTrainings(props: UpdateTrainingsProps) {
     };
 
     const handleSubmit = () => {
+
+        const updatedTraining = {
+            date: training.date ? training.date.toISOString() : null,
+            duration: training.duration,
+            activity: training.activity
+        };
+
         fetch(props.trainingsData._links?.self.href || "", {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(training)
+            body: JSON.stringify(updatedTraining)
         })
             .then(response => {
                 if (!response.ok)
                     throw new Error("Error when adding a new training");
-                return response.json;
+                return response.json();
             })
             .then(() => props.fetchTrainings())
             .catch(err => console.error(err))
@@ -67,7 +76,7 @@ export default function UpdateTrainings(props: UpdateTrainingsProps) {
             </IconButton>
             <Dialog open={open} onClose={handleClose}>
                 <DialogTitle>Update Training</DialogTitle>
-                <TrainingsForm training={training} setTraining={setTraining} customers={customers} />
+                <TrainingsForm training={training} setTraining={setTraining} customers={customers} disableCustomer={true} />
                 <DialogActions>
                     <Button onClick={handleClose}>Cancel</Button>
                     <Button onClick={handleSubmit}>

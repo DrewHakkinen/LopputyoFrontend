@@ -11,9 +11,10 @@ type TrainingsFormProps = {
     training: TrainingsData;
     setTraining: React.Dispatch<React.SetStateAction<TrainingsData>>;
     customers: CustomerData[];
+    disableCustomer?: boolean;
 }
 
-function TrainingsForm({ training, setTraining, customers }: TrainingsFormProps) {
+function TrainingsForm({ training, setTraining, customers, disableCustomer = false }: TrainingsFormProps) {
     return (
         <DialogContent>
             <TextField
@@ -50,6 +51,7 @@ function TrainingsForm({ training, setTraining, customers }: TrainingsFormProps)
                 <Select
                     required
                     value={training.customer || ""}
+                    disabled={disableCustomer}
                     label="Customer"
                     fullWidth
                     onChange={e => setTraining({

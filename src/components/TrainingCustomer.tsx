@@ -41,7 +41,7 @@ function TrainingCustomer({ url, showName }: TrainingCustomerProps) {
             })
             .then(data => setCustomer(data))
             .catch(err => console.error(err));
-    }, [url]);
+    }, []);
 
     if (showName) {
         return (

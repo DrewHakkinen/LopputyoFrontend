@@ -24,7 +24,6 @@ export function getTrainingsplusCus() {
 }
 
 export function addTrainings(training: TrainingsData) {
-
     const newTraining = {
         ...training,
         date: training.date ? training.date.toISOString() : null,
