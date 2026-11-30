@@ -1,28 +1,30 @@
 import { useEffect, useState } from "react";
-import type { CustomerData, TrainingsData } from "../type";
+import type { TrainingsData } from "../type";
 import type { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import IconButton from "@mui/material/IconButton";
 import DeleteIcon from "@mui/icons-material/Delete";
 import UpdateTrainings from "./UpdateTrainings";
 import UpdateCustomer from "./UpdateCustomer";
 import { deleteTrainings, getTrainings } from "../trainingsapi";
-import AddTrainings from "./AddTraining"
+import AddTrainings from "./AddTraining";
 import Snackbar from '@mui/material/Snackbar';
 import { DataGrid } from "@mui/x-data-grid";
 import ResetDatabase from "./ResetDatabase";
+import { useOutletContext } from "react-router";
 
 
-type TrainingListProps = {
+type OutletContextType = {
     fetchCustomers: () => void;
-    customerData: CustomerData[];
+    fetchTrainings: () => void;
 }
 
-function TrainingList({ fetchCustomers }: TrainingListProps) {
+function TrainingList() {
+    const { fetchCustomers } = useOutletContext<OutletContextType>();
     const [trainings, setTrainings] = useState<TrainingsData[] | null>();
     const [open, setOpen] = useState(false);
 
     const columns: GridColDef[] = [
-        { field: 'date', headerName: 'Date' },
+        { field: 'date', headerName: 'Date', width: 200 },
         { field: 'duration', headerName: 'Duration' },
         { field: 'activity', headerName: 'Activity' },
         {
@@ -41,9 +43,9 @@ function TrainingList({ fetchCustomers }: TrainingListProps) {
         },
         {
             field: '_links.customer.href',
-            headerName: ' ',
+            headerName: 'Customer',
             renderCell: (params: GridRenderCellParams) =>
-                <UpdateCustomer fetchCustomers={fetchCustomers} customerData={params.row} />
+                <a href={params.row._links.customer.href}>Customer</a>
         }
     ]
 

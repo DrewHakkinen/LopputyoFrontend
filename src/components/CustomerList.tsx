@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { DataGrid } from "@mui/x-data-grid";
 import type { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
-import type { CustomerData, TrainingsData } from "../type";
+import type { CustomerData } from "../type";
 import IconButton from "@mui/material/IconButton";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Snackbar from "@mui/material/Snackbar";
@@ -11,13 +11,15 @@ import UpdateCustomer from "./UpdateCustomer";
 import { deleteCustomer } from "../customerapi";
 import ResetDatabase from "./ResetDatabase";
 import CustomerTrainings from "./CustomerTrainings";
+import { useOutletContext } from "react-router";
 
-type CustomerListProps = {
+type OutletContextType = {
     fetchTrainings: () => void;
-    trainingsData: TrainingsData[];
+    fetchCustomers: () => void;
 }
 
-function CustomerList({ fetchTrainings }: CustomerListProps) {
+function CustomerList() {
+    const { fetchTrainings } = useOutletContext<OutletContextType>()
     const [customers, setCustomers] = useState<CustomerData[] | null>();
     const [open, setOpen] = useState(false);
 
@@ -74,17 +76,20 @@ function CustomerList({ fetchTrainings }: CustomerListProps) {
 
     return (
         <>
-            <AddCustomer fetchCustomers={fetchCustomers} />
-            <ResetDatabase
-                fetchCustomers={fetchCustomers}
-                fetchTrainings={fetchTrainings}
-            />
             <div style={{ width: '90%', height: 500, marginTop: 10 }}>
                 <DataGrid
                     rows={customers || []}
                     columns={columns}
                     autoPageSize
                     getRowId={row => row._links.self.href}
+                />
+            </div>
+
+            <div style={{ padding: 20, display: "flex", gap: 10 }}>
+                <AddCustomer fetchCustomers={fetchCustomers} />
+                <ResetDatabase
+                    fetchCustomers={fetchCustomers}
+                    fetchTrainings={fetchTrainings}
                 />
             </div>
             <Snackbar
